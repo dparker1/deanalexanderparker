@@ -304,6 +304,11 @@
       color: var(--muted);
     }
 
+    /* Narrower laptops: keep the header on one line */
+    @media (max-width: 1300px) {
+      header { padding: 0 40px; }
+    }
+
     /* ── Mobile ── */
     @media (max-width: 800px) {
       header {
@@ -340,6 +345,7 @@
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
 	<a href="#education">Teaching</a>
+    <a href="recipes.html">Recipes</a>
   </nav>
 
   <div class="header-actions">
