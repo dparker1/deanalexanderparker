@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stollen recipe with dried fruit, almonds, and powdered sugar." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' style='background:%232a4a7f'><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='52' fill='white'>DP</text></svg>" />
+  <title>Stollen — Dean Alexander Parker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1a1a;
+      --muted:  #5a5a5a;
+      --rule:   #d4cfc8;
+      --accent: #2a4a7f;
+      --cream:  #faf8f4;
+      --tag-bg: #eef1f7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── Top Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+      padding: 0 100px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid var(--rule);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .name {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .title-label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: row;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 400;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a.active {
+      background: var(--tag-bg);
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .contact-item {
+      font-size: 0.80rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .contact-item a { color: var(--accent); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .cv-btn {
+      display: inline-block;
+      padding: 7px 15px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.80rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+    }
+    .cv-btn:hover { opacity: 0.85; }
+
+    /* ── Main content ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 64px 80px;
+    }
+
+    section { margin-bottom: 68px; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .page-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .recipe-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      margin-bottom: 56px;
+    }
+
+    h2.section-label { line-height: 1.7; }
+
+    /* Ingredients */
+    .ingredients { columns: 2; column-gap: 48px; }
+    .ing-group { break-inside: avoid; margin-bottom: 28px; }
+    .ing-group h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .ing-group ul { list-style: none; }
+    .ing-group li { font-size: 0.95rem; color: #3a3a3a; padding: 2px 0; }
+
+    /* Steps */
+    .steps { list-style: none; counter-reset: step; max-width: 640px; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 44px;
+      color: #3a3a3a;
+    }
+    .steps li + li { margin-top: 24px; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      color: var(--accent);
+    }
+    .steps strong { display: block; font-weight: 500; color: var(--ink); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 28px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Narrower laptops: keep the header on one line */
+    @media (max-width: 1300px) {
+      header { padding: 0 40px; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 800px) {
+      header {
+        height: auto;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      nav { margin-left: 0; width: 100%; flex-wrap: wrap; }
+      .header-actions { margin-left: 0; }
+      main { padding: 40px 24px; }
+      .page-title { font-size: 2rem; }
+      .ingredients { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Top Header ── -->
+<header>
+  <div class="header-identity">
+    <div class="avatar-ring">
+      <img src="dap.jpg" alt="Dean Parker" />
+    </div>
+    <div>
+      <div class="name">Dean A. Parker</div>
+      <div class="title-label">Finance PhD Candidate · NYU Stern</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html#about">About</a>
+    <a href="index.html#research">Research</a>
+    <a href="index.html#policy">Policy Work</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#education">Education</a>
+	<a href="index.html#teaching">Teaching</a>
+    <a href="recipes.html" class="active">Recipes</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="contact-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      <a href="mailto:dap527@stern.nyu.edu">dap527@stern.nyu.edu</a>
+    </div>
+    <a class="cv-btn" href="Dean_Parker_CV.pdf" target="_blank">CV ↗</a>
+  </div>
+</header>
+
+<!-- ── Main ── -->
+<main>
+
+  <a class="back-link" href="recipes.html">← All recipes</a>
+  <h1 class="page-title">Stollen</h1>
+  <img class="recipe-photo" src="stollen.jpg" width="1600" height="1200" alt="Sliced stollen dusted with powdered sugar on a wooden cutting board" />
+
+  <section id="ingredients">
+    <h2 class="section-label">Ingredients</h2>
+    <div class="ingredients">
+      <div class="ing-group">
+        <h3>Fruit &amp; Nut Mixture</h3>
+        <ul>
+          <li>100g golden raisins</li>
+          <li>100g dark raisins</li>
+          <li>100g dried cranberries</li>
+          <li>100g chopped almonds</li>
+          <li>100g chopped dried apricots</li>
+          <li>180ml orange juice</li>
+        </ul>
+      </div>
+      <div class="ing-group">
+        <h3>Yeast Mixture</h3>
+        <ul>
+          <li>150ml (2/3 cup) warm milk</li>
+          <li>11g dry yeast</li>
+          <li>3 tbsp sugar</li>
+          <li>2 tbsp all-purpose flour</li>
+        </ul>
+      </div>
+      <div class="ing-group">
+        <h3>Egg Mixture</h3>
+        <ul>
+          <li>4 room-temperature eggs</li>
+          <li>1/2 tsp salt</li>
+          <li>1 tsp vanilla extract</li>
+        </ul>
+      </div>
+      <div class="ing-group">
+        <h3>Dough</h3>
+        <ul>
+          <li>550g (4.5 cups) all-purpose flour</li>
+          <li>3 tbsp sugar</li>
+          <li>Zest of 1 lemon</li>
+          <li>A pinch of cinnamon</li>
+          <li>80g (5.5 tbsp) melted butter</li>
+          <li>2 tbsp flour, for mixing with the fruit</li>
+        </ul>
+      </div>
+      <div class="ing-group">
+        <h3>Topping</h3>
+        <ul>
+          <li>30g (2 tbsp) melted butter</li>
+          <li>1 tsp honey</li>
+          <li>Powdered sugar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 class="section-label">Steps</h2>
+    <ol class="steps">
+      <li><strong>Soak the fruit and nuts</strong>Combine the golden raisins, dark raisins, cranberries, almonds, walnuts, and chopped apricots in a bowl. Add orange juice, stir, cover, and let soak for 24 hours.</li>
+      <li><strong>Activate the yeast</strong>Mix warm milk, dry yeast, sugar, and flour until smooth. Let rest in a warm place for 15 minutes until bubbly.</li>
+      <li><strong>Prepare the eggs</strong>Crack 4 eggs into a bowl, add salt, vanilla extract, and whisk until combined.</li>
+      <li><strong>Mix the dry ingredients and eggs</strong>Sift flour into a large bowl, then add sugar, lemon zest, and a pinch of cinnamon. Pour in the egg mixture.</li>
+      <li><strong>Combine the dough</strong>Add the risen yeast mixture and melted butter. Mix with a spatula until a soft, slightly sticky dough forms.</li>
+      <li><strong>First rise</strong>Lightly coat the dough with vegetable oil, cover, and let rise in a warm place for 1 hour.</li>
+      <li><strong>Stretch and fill</strong>Lightly flour the work surface, transfer the dough, and gently stretch it out. Drain the soaked fruit mixture, toss it with 2 tbsp of flour, and spread it over the dough.</li>
+      <li><strong>Shape the loaves</strong>Fold the dough over the filling, divide it into 2 equal portions, and shape each into an oval loaf.</li>
+      <li><strong>Second rise and bake</strong>Place the loaves on a baking sheet, cover with a cloth, and let rest for 10 minutes while preheating the oven. Bake at 180°C (350°F) for 45–50 minutes.</li>
+      <li><strong>Finish</strong>Mix melted butter and honey, brush it over the warm loaves, and dust generously with powdered sugar.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Dean A. Parker</p>
+  </footer>
+
+</main>
+
+</body>
+</html>
